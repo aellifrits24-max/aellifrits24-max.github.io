@@ -122,70 +122,82 @@ function setAuthMode(mode){authMode=mode;document.getElementById("auth-title").t
 document.getElementById("auth-form").addEventListener("submit",async e=>{e.preventDefault();const btn=document.getElementById("auth-submit");btn.disabled=true;btn.textContent="Please wait…";try{const email=document.getElementById("auth-email").value.trim();const password=document.getElementById("auth-password").value; if(authMode==="signup"){const company=document.getElementById("auth-business").value.trim();if(!company)throw new Error("Enter your business name.");localStorage.setItem("qfp_pending_business",company);const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;if(data.session){await startWorkspace(data.user)}else{authMessage("Account created. Check your email and confirm your address. Then return here and log in to open your workspace.","success")}}else{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await startWorkspace(data.user)}}catch(err){authMessage(err.message||"Something went wrong. Please try again.","error")}finally{btn.disabled=false;btn.textContent=authMode==="signup"?"Create account":"Log in"}});
 async function ensureBusiness(user){
   currentRole="owner";
-
-  // Check whether this account already owns a workspace.
   const owned=await db.from("businesses")
     .select("id,business_name")
     .eq("owner_id",user.id)
     .maybeSingle();
   if(owned.error)throw owned.error;
 
-  // Look up invitations without exposing other businesses' invitation records.
   const pending=await db.rpc("get_my_pending_business_invites");
   if(pending.error)throw pending.error;
-
-  let data=null;
-  let acceptedBusinessId=null;
   const invitations=pending.data||[];
+  let acceptedBusinessId=null;
 
+  // Ask before accepting an invitation when the user already owns a workspace.
   for(const invite of invitations){
     const prompt=owned.data
-      ? `You already own a business. Do you want to accept the invitation to join "${invite.business_name}" as a ${invite.role}? Your own business will remain intact; this login will open the invited business.`
+      ? `You already own a business. Do you want to accept the invitation to join "${invite.business_name}" as a ${invite.role}? Your own business will remain intact.`
       : `You've been invited to join "${invite.business_name}" as a ${invite.role}. Accept this invitation?`;
     if(!window.confirm(prompt))continue;
-
     const result=await db.rpc("accept_business_invite",{p_business_id:invite.business_id});
     if(result.error)throw result.error;
-    if(result.data===true){
-      acceptedBusinessId=invite.business_id;
-      break;
-    }
+    if(result.data===true){acceptedBusinessId=invite.business_id;break;}
   }
 
-  if(acceptedBusinessId){
-    const membership=await db.from("business_members")
-      .select("business_id,role")
-      .eq("business_id",acceptedBusinessId)
-      .eq("user_id",user.id)
-      .eq("status","active")
-      .single();
-    if(membership.error)throw membership.error;
-    currentRole=membership.data.role;
+  // Load active memberships every login, not just at the moment an invite is accepted.
+  const memberships=await db.from("business_members")
+    .select("business_id,role,businesses(id,business_name)")
+    .eq("user_id",user.id)
+    .eq("status","active");
+  if(memberships.error)throw memberships.error;
+  const joined=(memberships.data||[]).filter(m=>m.businesses);
 
-    const b=await db.from("businesses")
-      .select("id,business_name")
-      .eq("id",acceptedBusinessId)
-      .single();
-    if(b.error)throw b.error;
-    data=b.data;
-  } else if(owned.data){
-    // Declining an invitation leaves the user's existing business unchanged.
-    data=owned.data;
-  } else if(invitations.length){
+  let chosen=null;
+  if(acceptedBusinessId){
+    chosen=joined.find(m=>m.business_id===acceptedBusinessId)||null;
+  }
+
+  // Restore the last workspace if the user still has access to it.
+  const savedId=localStorage.getItem("qfp_selected_business");
+  if(!chosen && savedId){
+    if(owned.data && owned.data.id===savedId)chosen={business_id:owned.data.id,role:"owner",businesses:owned.data};
+    else chosen=joined.find(m=>m.business_id===savedId)||null;
+  }
+
+  // If both an owned and joined workspace are available, let the user choose.
+  if(!chosen && owned.data && joined.length){
+    const options=joined.map((m,i)=>`${i+1}. ${m.businesses.business_name} (${m.role})`).join("\n");
+    const answer=window.prompt(`Which workspace do you want to open?\n0. ${owned.data.business_name} (owner)\n${options}\n\nEnter 0 for your business, or the number of a joined business.` ,"0");
+    const n=Number(answer);
+    if(answer!==null && Number.isInteger(n) && n>=1 && n<=joined.length)chosen=joined[n-1];
+    else chosen={business_id:owned.data.id,role:"owner",businesses:owned.data};
+  }
+
+  if(!chosen && acceptedBusinessId)chosen=joined.find(m=>m.business_id===acceptedBusinessId)||null;
+  if(!chosen && owned.data)chosen={business_id:owned.data.id,role:"owner",businesses:owned.data};
+  if(!chosen && joined.length===1)chosen=joined[0];
+  if(!chosen && joined.length>1){
+    const options=joined.map((m,i)=>`${i+1}. ${m.businesses.business_name} (${m.role})`).join("\n");
+    const answer=window.prompt(`Choose a workspace:\n${options}\n\nEnter its number.`,"1");
+    const n=Number(answer);
+    if(answer!==null && Number.isInteger(n) && n>=1 && n<=joined.length)chosen=joined[n-1];
+  }
+
+  if(!chosen && invitations.length && !owned.data)
     throw new Error("You have a pending business invitation. Accept it to continue, or ask the business owner to remove the invitation.");
-  } else {
+
+  if(!chosen){
     const name=localStorage.getItem("qfp_pending_business")||((user.email||"My").split("@")[0]+" Business");
-    const ins=await db.from("businesses")
-      .insert({owner_id:user.id,business_name:name})
-      .select("id,business_name")
-      .single();
+    const ins=await db.from("businesses").insert({owner_id:user.id,business_name:name}).select("id,business_name").single();
     if(ins.error)throw ins.error;
-    data=ins.data;
+    chosen={business_id:ins.data.id,role:"owner",businesses:ins.data};
     localStorage.removeItem("qfp_pending_business");
   }
 
-  businessId=data.id;
-  business=data.business_name||"Your Business";
+  businessId=chosen.business_id;
+  currentRole=chosen.role;
+  business=chosen.businesses.business_name||"Your Business";
+  localStorage.setItem("qfp_selected_business",businessId);
   document.getElementById("business-name").value=business;
   const isOwner=currentRole==="owner";
   document.getElementById("team-card").style.display=isOwner?"block":"none";
