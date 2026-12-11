@@ -606,7 +606,7 @@ const availableModules=[
   {key:"team",name:"Team management",desc:"Employee invitations and team access",built:true,default:true},
   {key:"projects",name:"Projects",desc:"Project planning and milestones",built:false},
   {key:"tasks",name:"Tasks",desc:"Task boards and assignments",built:false},
-  {key:"calendar",name:"Calendar & scheduling",desc:"Centralized team calendar",built:false},
+  {key:"calendar",name:"Calendar & scheduling",desc:"Centralized team calendar",built:true,default:true},
   {key:"finance",name:"Finance",desc:"Invoices, expenses, and payments",built:false},
   {key:"documents",name:"Documents",desc:"Files, templates, and records",built:false},
   {key:"reports",name:"Reports & analytics",desc:"Custom reporting and insights",built:false}
@@ -634,6 +634,8 @@ async function loadWorkspaceSettings(){
   document.getElementById("org-currency").value=p.currency||"USD";
   document.getElementById("org-date-format").value=p.date_format||"MM/DD/YYYY";
   workspaceModules=Object.fromEntries((mods.data||[]).map(m=>[m.module_key,!!m.enabled]));
+  /* Calendar is now a released core workspace module; enable it for existing workspaces too. */
+  workspaceModules.calendar=true;
   renderModuleManager();workspaceCustomFields=fields.data||[];renderCustomFields();
   if(p.primary_color)document.documentElement.style.setProperty("--green",p.primary_color);
   document.getElementById("workspace-brand-name").textContent=p.display_name||business||"Your Business";
