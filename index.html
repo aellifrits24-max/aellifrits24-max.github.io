@@ -68,6 +68,80 @@ body[data-layout="compact"] .sidebar{width:86px;padding:22px 10px;align-items:ce
 body[data-theme="midnight"] .welcome{background:linear-gradient(115deg,#14243b,#203b5d 70%,#174d58)}body[data-theme="midnight"] .welcome .btn{background:#e7eef8;color:#101827}body[data-theme="midnight"] .layout-preview{background:#0b1220}body[data-theme="midnight"] .layout-choice{background:#111c2d;color:#e7eef8;border-color:#263449}
 @media(max-width:760px){body[data-layout="studio"] .sidebar{display:block;padding:12px}body[data-layout="studio"] .brand{padding-bottom:10px}body[data-layout="studio"] .navs{overflow:auto}body[data-layout="studio"] .topbar{top:0}body[data-layout="compact"] .sidebar{width:100%;display:block}body[data-layout="compact"] .brand>div:last-child{display:block}body[data-layout="compact"] .nav{font-size:12px;justify-content:flex-start}body[data-layout="compact"] .nav .ico{width:18px}.welcome{padding:22px;display:block}.welcome .btn{margin-top:15px}}
 
+
+/* ADworldwide theme identities: each preset changes component styling, not only palette. */
+body[data-theme="classic"] .stat,body[data-theme="classic"] .panel{border-radius:13px;box-shadow:0 8px 24px rgba(20,48,59,.07)}
+body[data-theme="classic"] .sidebar{background:linear-gradient(180deg,#102a35,#173c49)}
+body[data-theme="classic"] .welcome{padding:0}
+
+/* Midnight — sleek command console */
+body[data-theme="midnight"]{font-family:Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em}
+body[data-theme="midnight"] .sidebar{background:linear-gradient(180deg,#080f1d,#14243a);border-right:1px solid #263449}
+body[data-theme="midnight"] .brandmark{border-radius:10px;box-shadow:0 0 22px #60a5fa55}
+body[data-theme="midnight"] .nav{border:1px solid transparent;border-radius:8px}
+body[data-theme="midnight"] .nav.active{background:#1b2e49;border-color:#355477;box-shadow:inset 3px 0 #60a5fa}
+body[data-theme="midnight"] .topbar{background:rgba(17,28,45,.94);backdrop-filter:blur(14px)}
+body[data-theme="midnight"] .stat,body[data-theme="midnight"] .panel{border-radius:10px;box-shadow:0 12px 34px #0003}
+body[data-theme="midnight"] .stat{background:linear-gradient(145deg,#14243a,#111c2d)}
+body[data-theme="midnight"] .panelhead{background:#15243a;border-bottom-color:#263449}
+body[data-theme="midnight"] .btn{border-radius:7px;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
+body[data-theme="midnight"] .welcome{padding:22px 24px;border:1px solid #2a4260;border-radius:12px;background:linear-gradient(110deg,#14243b,#203b5d 70%,#174d58)}
+body[data-theme="midnight"] .welcome .h1{color:#f2f7ff}
+
+/* Ocean — airy, calm, spacious workspace */
+body[data-theme="ocean"]{font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+body[data-theme="ocean"] .sidebar{background:#fff;color:#285064;border-right:1px solid #d8e8ee}
+body[data-theme="ocean"] .brand,body[data-theme="ocean"] .nav{color:#285064}
+body[data-theme="ocean"] .brand span{color:#0ea5a4}
+body[data-theme="ocean"] .navlabel,body[data-theme="ocean"] .sidebar-bottom{color:#7896a3}
+body[data-theme="ocean"] .nav:hover,body[data-theme="ocean"] .nav.active{background:#e5f8f8;color:#126b70}
+body[data-theme="ocean"] .nav.active{box-shadow:inset 3px 0 #0ea5a4}
+body[data-theme="ocean"] .topbar{background:#f8fcfd}
+body[data-theme="ocean"] .stat,body[data-theme="ocean"] .panel{border-radius:18px;box-shadow:0 5px 20px rgba(18,80,103,.045)}
+body[data-theme="ocean"] .stat{border-top:3px solid #b8e8e7}
+body[data-theme="ocean"] .panelhead{background:#f8fcfd}
+body[data-theme="ocean"] .btn{border-radius:999px}
+body[data-theme="ocean"] .staticon{border-radius:50%}
+body[data-theme="ocean"] .welcome{padding:24px;border-radius:20px;background:linear-gradient(120deg,#e0f5f6,#f5fbfc);border:1px solid #d3ecee}
+
+/* Violet — creative studio with softer shapes and expressive headings */
+body[data-theme="violet"]{font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+body[data-theme="violet"] .sidebar{background:linear-gradient(165deg,#30234c,#49366c 75%,#59417b)}
+body[data-theme="violet"] .brandmark{border-radius:13px;transform:rotate(-3deg)}
+body[data-theme="violet"] .nav{border-radius:12px;margin:4px 0}
+body[data-theme="violet"] .nav.active{background:#ffffff20;box-shadow:inset 3px 0 #c4a7ff}
+body[data-theme="violet"] .stat,body[data-theme="violet"] .panel{border-radius:20px;box-shadow:0 12px 30px rgba(48,35,76,.07)}
+body[data-theme="violet"] .panelhead{background:linear-gradient(90deg,#f5f0fc,#fff)}
+body[data-theme="violet"] .h1{font-size:31px;letter-spacing:-1.3px}
+body[data-theme="violet"] .btn{border-radius:12px}
+body[data-theme="violet"] .staticon{border-radius:12px;background:#eee5fc;color:#7045b5}
+body[data-theme="violet"] .welcome{padding:24px;border-radius:20px;background:linear-gradient(115deg,#f0e9fb,#faf7ff);border:1px solid #e5daf5}
+
+/* Sunset — warm editorial, tactile cards and serif display type */
+body[data-theme="sunset"]{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbf6f2}
+body[data-theme="sunset"] .sidebar{background:#432b2a}
+body[data-theme="sunset"] .brandmark{border-radius:5px;background:#e27b45}
+body[data-theme="sunset"] .nav{border-radius:5px}
+body[data-theme="sunset"] .nav.active{background:#69413b;box-shadow:inset 3px 0 #e9a17a}
+body[data-theme="sunset"] .h1,body[data-theme="sunset"] .paneltitle,body[data-theme="sunset"] .statnum{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.5px}
+body[data-theme="sunset"] .stat,body[data-theme="sunset"] .panel{border-radius:5px;box-shadow:0 4px 15px rgba(67,43,42,.06)}
+body[data-theme="sunset"] .panelhead{background:#fffaf6}
+body[data-theme="sunset"] .btn{border-radius:5px}
+body[data-theme="sunset"] .welcome{padding:24px;border-left:4px solid #e27b45;background:#fff0e8}
+
+/* Slate — crisp, structured, operations-focused */
+body[data-theme="slate"]{font-family:Arial,Helvetica,sans-serif;letter-spacing:0}
+body[data-theme="slate"] .sidebar{background:#202b38}
+body[data-theme="slate"] .brandmark{border-radius:4px;background:#647f9e}
+body[data-theme="slate"] .nav{border-radius:4px;text-transform:uppercase;font-size:11px;letter-spacing:.05em}
+body[data-theme="slate"] .nav.active{background:#344455;box-shadow:inset 3px 0 #9bb0c7}
+body[data-theme="slate"] .topbar{border-bottom:2px solid #cbd4de}
+body[data-theme="slate"] .stat,body[data-theme="slate"] .panel{border-radius:4px;box-shadow:none;border-color:#d5dce4}
+body[data-theme="slate"] .panelhead{background:#e9edf2}
+body[data-theme="slate"] .btn{border-radius:4px;text-transform:uppercase;font-size:11px;letter-spacing:.04em}
+body[data-theme="slate"] .staticon{border-radius:4px;background:#e2e8ef;color:#344455}
+body[data-theme="slate"] .welcome{padding:20px 22px;border:1px solid #d5dce4;border-top:4px solid #647f9e;background:#fff}
+
 </style>
 </head>
 <body>
@@ -154,12 +228,12 @@ body[data-theme="midnight"] .welcome{background:linear-gradient(115deg,#14243b,#
           <button class="layout-choice" data-layout-choice="compact" onclick="setLayout('compact')" aria-pressed="false"><span class="layout-preview preview-compact"><i></i><b></b><em></em><em></em><em></em></span><strong>Compact</strong><small>Condensed navigation and dense views</small></button>
         </div></div>
         <div class="panel settingcard"><h3>Appearance & themes</h3><p>Choose a visual style for your workspace. Your selection is saved on this device.</p><div class="theme-grid" id="theme-picker">
-          <button class="theme-choice" data-theme-choice="classic" onclick="setTheme('classic')" aria-pressed="true"><span class="theme-swatch"><i style="background:#102a35"></i><i style="background:#17a673"></i><i style="background:#f4f7f8"></i></span><strong>Classic</strong><small>Clean business</small></button>
-          <button class="theme-choice" data-theme-choice="midnight" onclick="setTheme('midnight')" aria-pressed="false"><span class="theme-swatch"><i style="background:#101827"></i><i style="background:#60a5fa"></i><i style="background:#0b1220"></i></span><strong>Midnight</strong><small>Dark premium</small></button>
-          <button class="theme-choice" data-theme-choice="ocean" onclick="setTheme('ocean')" aria-pressed="false"><span class="theme-swatch"><i style="background:#12334a"></i><i style="background:#0ea5a4"></i><i style="background:#eef7fa"></i></span><strong>Ocean</strong><small>Fresh & modern</small></button>
-          <button class="theme-choice" data-theme-choice="violet" onclick="setTheme('violet')" aria-pressed="false"><span class="theme-swatch"><i style="background:#30234c"></i><i style="background:#8b5cf6"></i><i style="background:#f7f5fb"></i></span><strong>Violet</strong><small>Creative studio</small></button>
-          <button class="theme-choice" data-theme-choice="sunset" onclick="setTheme('sunset')" aria-pressed="false"><span class="theme-swatch"><i style="background:#432b2a"></i><i style="background:#e27b45"></i><i style="background:#fbf6f2"></i></span><strong>Sunset</strong><small>Warm & bold</small></button>
-          <button class="theme-choice" data-theme-choice="slate" onclick="setTheme('slate')" aria-pressed="false"><span class="theme-swatch"><i style="background:#202b38"></i><i style="background:#647f9e"></i><i style="background:#f2f4f7"></i></span><strong>Slate</strong><small>Minimal professional</small></button>
+          <button class="theme-choice" data-theme-choice="classic" onclick="setTheme('classic')" aria-pressed="true"><span class="theme-swatch"><i style="background:#102a35"></i><i style="background:#17a673"></i><i style="background:#f4f7f8"></i></span><strong>Classic</strong><small>Classic cards and balanced business layout</small></button>
+          <button class="theme-choice" data-theme-choice="midnight" onclick="setTheme('midnight')" aria-pressed="false"><span class="theme-swatch"><i style="background:#101827"></i><i style="background:#60a5fa"></i><i style="background:#0b1220"></i></span><strong>Midnight</strong><small>Dark command-console styling and glow accents</small></button>
+          <button class="theme-choice" data-theme-choice="ocean" onclick="setTheme('ocean')" aria-pressed="false"><span class="theme-swatch"><i style="background:#12334a"></i><i style="background:#0ea5a4"></i><i style="background:#eef7fa"></i></span><strong>Ocean</strong><small>Airy workspace, rounded cards, and soft spacing</small></button>
+          <button class="theme-choice" data-theme-choice="violet" onclick="setTheme('violet')" aria-pressed="false"><span class="theme-swatch"><i style="background:#30234c"></i><i style="background:#8b5cf6"></i><i style="background:#f7f5fb"></i></span><strong>Violet</strong><small>Expressive headings, soft shapes, and studio feel</small></button>
+          <button class="theme-choice" data-theme-choice="sunset" onclick="setTheme('sunset')" aria-pressed="false"><span class="theme-swatch"><i style="background:#432b2a"></i><i style="background:#e27b45"></i><i style="background:#fbf6f2"></i></span><strong>Sunset</strong><small>Warm editorial look with serif headings</small></button>
+          <button class="theme-choice" data-theme-choice="slate" onclick="setTheme('slate')" aria-pressed="false"><span class="theme-swatch"><i style="background:#202b38"></i><i style="background:#647f9e"></i><i style="background:#f2f4f7"></i></span><strong>Slate</strong><small>Sharp, structured, operations-focused design</small></button>
         </div></div>
         <div class="panel settingcard" id="team-card"><h3>Team members</h3><p>Send a secure account setup invitation. Employees create their own password; you never see or handle it.</p><div class="formgrid" style="margin-top:14px"><div class="formfield"><label>Employee name</label><input id="invite-name" placeholder="Jordan Smith"></div><div class="formfield"><label>Employee email</label><input id="invite-email" type="email" placeholder="teammate@company.com"></div><div class="formfield"><label>Role</label><select id="invite-role"><option value="employee">Employee</option><option value="manager">Manager</option></select></div></div><button class="btn btn-primary" style="margin-top:12px" onclick="inviteMember()">Create invitation</button><div id="invite-result" class="muted" style="font-size:12px;margin-top:10px"></div><div id="team-list" style="margin-top:14px"></div></div>
         <div class="panel settingcard"><h3>Account</h3><p>Your jobs and customers are stored in your private cloud workspace.</p><button class="btn btn-outline" style="margin-top:16px" onclick="logout()">Log out</button></div>
