@@ -218,7 +218,7 @@ body[data-theme="slate"] .welcome{padding:20px 22px;border:1px solid #d5dce4;bor
   <header class="topbar"><div class="crumb">Workspace / <strong id="crumb">Overview</strong></div><div class="topright"><span class="muted" id="today"></span><span class="user-email" id="signed-in-email"></span><button class="btn btn-outline" id="workspace-switch-btn" type="button" onclick="switchWorkspace()" style="display:none">Switch workspace</button><button class="btn btn-outline" type="button" onclick="logout()">Log out</button><div class="avatar">AD</div></div></header>
   <div class="content">
     <section class="section active" id="page-overview">
-      <div class="welcome"><div><div class="eyebrow">Your business at a glance</div><h1 class="h1">Good morning 👋</h1><p class="sub">Here's what's happening with your jobs today.</p></div><button class="btn btn-primary" onclick="openJobModal()">＋ Add a job</button></div>
+      <div class="welcome"><div><div class="eyebrow" id="overview-eyebrow">Welcome to</div><h1 class="h1" id="overview-business-name">Your Business</h1><p class="sub" id="overview-business-slogan">Your business, all in one place.</p></div><button class="btn btn-primary" onclick="openJobModal()">＋ Add a job</button></div>
       <div class="stats">
         <div class="stat"><div class="stathead">Active jobs <span class="staticon">▣</span></div><div class="statnum" id="stat-active">0</div><div class="statfoot">Scheduled or in progress</div></div>
         <div class="stat"><div class="stathead">Open estimates <span class="staticon">▤</span></div><div class="statnum" id="stat-estimates">0</div><div class="statfoot">Waiting for customer decision</div></div>
@@ -308,6 +308,7 @@ body[data-theme="slate"] .welcome{padding:20px 22px;border:1px solid #d5dce4;bor
       <div class="panel settingcard branding-card" style="margin-bottom:18px;border:2px solid var(--green)"><div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><div style="width:42px;height:42px;border-radius:12px;background:#e8f7f0;color:#13865f;display:grid;place-items:center;font-size:21px">✦</div><div><h3 style="margin:0">Workspace Branding &amp; Logo</h3><p>Make this workspace look like your company. Your logo appears in the sidebar for everyone in this workspace.</p></div></div><div class="formgrid" style="margin-top:16px">
         <div class="formfield"><label>Company name</label><input id="business-name" placeholder="Your business name"></div>
         <div class="formfield"><label>Display name</label><input id="org-display-name" placeholder="Name shown across the workspace"></div>
+        <div class="formfield span2"><label>Company slogan</label><input id="org-slogan" placeholder="A short phrase that describes your business" maxlength="180"><small class="muted">This appears beneath your business name on the Overview page.</small></div>
         <div class="formfield span2" style="padding:16px;border:1px dashed #9bbeb0;border-radius:12px;background:#f8fcfa"><label style="font-size:14px;color:var(--ink)">Add your company logo</label><label for="org-logo-file" class="btn btn-primary" style="width:max-content;cursor:pointer;margin-top:4px">↑ Choose logo from computer</label><input id="org-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="uploadWorkspaceLogo(this)" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"><div class="logo-hint">PNG, JPG, WebP, or GIF · Up to 3 MB · Transparent backgrounds supported. You can also paste a logo URL below.</div><div class="logo-preview" id="org-logo-preview"><span class="logo-preview-empty">Logo preview will appear here</span></div><div class="logo-actions"><button class="btn btn-outline" type="button" onclick="clearWorkspaceLogo()">Remove logo</button><span id="org-logo-status" class="muted" style="font-size:12px;align-self:center"></span></div></div>
         <div class="formfield"><label>Or use a logo URL</label><input id="org-logo-url" type="url" placeholder="https://example.com/logo.png" oninput="previewWorkspaceLogo(this.value)"></div>
         <div class="formfield"><label>Logo placement</label><select id="org-logo-position" onchange="applyWorkspaceBrand()"><option value="inline">Icon and company name</option><option value="stacked">Logo above company name</option><option value="only">Logo only</option></select></div>
@@ -479,12 +480,19 @@ function cancelWorkspaceChoice(){
   const resolve=workspaceChoiceResolve;workspaceChoiceResolve=null;
   document.getElementById("workspace-modal").classList.remove("show");resolve(null);
 }
+function updateOverviewBranding(name=business,slogan=""){
+  const heading=document.getElementById("overview-business-name");
+  const tagline=document.getElementById("overview-business-slogan");
+  if(heading)heading.textContent=name||"Your Business";
+  if(tagline)tagline.textContent=(slogan||"").trim()||"Your business, all in one place.";
+}
 async function loadWorkspaceBranding(){
   if(!businessId)return;
   const r=await db.from("organization_settings").select("display_name,logo_url,settings").eq("business_id",businessId).maybeSingle();
   if(r.error){console.warn("Workspace branding:",r.error.message);return;}
   const profile=r.data||{};workspaceLogoUrl=profile.logo_url||"";
   document.getElementById("workspace-brand-name").textContent=profile.display_name||business||"Your Business";
+  updateOverviewBranding(business,(profile.settings&&profile.settings.slogan)||"");
   applyWorkspaceBrand(profile.logo_url||"",(profile.settings&&profile.settings.logo_position)||"inline");
 }
 async function switchWorkspace(){
@@ -509,7 +517,7 @@ async function switchWorkspace(){
   document.querySelector('[data-page="settings"]').style.display=canManage?"flex":"none";
   if(canManage)await loadWorkspaceSettings();
 }
-async function startWorkspace(user){currentUser=user;await ensureBusiness(user);await loadCloudData();await loadWorkspaceBranding();if(currentRole==="owner"||currentRole==="manager")await loadWorkspaceSettings();document.getElementById("auth-screen").style.display="none";document.getElementById("main-app").style.display="flex";document.getElementById("signed-in-email").textContent=(user.email||"")+" · "+currentRole;document.getElementById("workspace-switch-btn").style.display="inline-flex";document.querySelectorAll("#page-projects .welcome button,#page-tasks .welcome button").forEach(b=>b.style.display=canManageOperations()?"inline-flex":"none");document.getElementById("workspace-brand-name").textContent=business;applyWorkspaceBrand();document.getElementById("today").textContent=new Date().toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});renderAll()}
+async function startWorkspace(user){currentUser=user;await ensureBusiness(user);await loadCloudData();await loadWorkspaceBranding();if(currentRole==="owner"||currentRole==="manager")await loadWorkspaceSettings();document.getElementById("auth-screen").style.display="none";document.getElementById("main-app").style.display="flex";document.getElementById("signed-in-email").textContent=(user.email||"")+" · "+currentRole;document.getElementById("workspace-switch-btn").style.display="inline-flex";document.querySelectorAll("#page-projects .welcome button,#page-tasks .welcome button").forEach(b=>b.style.display=canManageOperations()?"inline-flex":"none");document.getElementById("workspace-brand-name").textContent=business;updateOverviewBranding(business,"");applyWorkspaceBrand();document.getElementById("today").textContent=new Date().toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});renderAll()}
 async function loadCloudData(){
   const [cr,jr,mr,pr,tr,ir,er,par,lr]=await Promise.all([
     db.from("customers").select("*").eq("business_id",businessId),
@@ -694,6 +702,7 @@ async function loadWorkspaceSettings(){
   document.getElementById("business-name").value=business||"";
   document.getElementById("business-name").disabled=currentRole!=="owner";
   document.getElementById("org-display-name").value=p.display_name||business||"";
+  document.getElementById("org-slogan").value=(p.settings&&p.settings.slogan)||"";
   document.getElementById("org-logo-url").value=p.logo_url||"";
   document.getElementById("org-logo-position").value=(p.settings&&p.settings.logo_position)||"inline";
   previewWorkspaceLogo(p.logo_url||"");
@@ -709,6 +718,7 @@ async function loadWorkspaceSettings(){
   renderModuleManager();workspaceCustomFields=fields.data||[];renderCustomFields();
   if(p.primary_color)document.documentElement.style.setProperty("--green",p.primary_color);
   document.getElementById("workspace-brand-name").textContent=p.display_name||business||"Your Business";
+  updateOverviewBranding(business,(p.settings&&p.settings.slogan)||"");
   applyWorkspaceBrand(p.logo_url||"",(p.settings&&p.settings.logo_position)||"inline");
   applyWorkspaceModules();
 }
@@ -725,9 +735,9 @@ async function saveOrganizationSettings(){
     if(currentRole==="owner"){
       const b=await db.from("businesses").update({business_name:name}).eq("id",businessId);if(b.error)throw b.error;
     }
-    const payload={business_id:businessId,display_name:val("org-display-name").trim()||name,logo_url:val("org-logo-url").trim()||null,primary_color:val("org-primary-color"),timezone:val("org-timezone"),currency:val("org-currency"),date_format:val("org-date-format"),settings:{logo_position:val("org-logo-position")||"inline"}};
+    const payload={business_id:businessId,display_name:val("org-display-name").trim()||name,logo_url:val("org-logo-url").trim()||null,primary_color:val("org-primary-color"),timezone:val("org-timezone"),currency:val("org-currency"),date_format:val("org-date-format"),settings:{logo_position:val("org-logo-position")||"inline",slogan:val("org-slogan").trim()}};
     const r=await db.from("organization_settings").upsert(payload,{onConflict:"business_id"});if(r.error)throw r.error;
-    business=name;document.getElementById("workspace-brand-name").textContent=payload.display_name||name;document.documentElement.style.setProperty("--green",payload.primary_color);applyWorkspaceBrand();status.textContent="Company profile saved.";
+    business=name;document.getElementById("workspace-brand-name").textContent=payload.display_name||name;updateOverviewBranding(name,payload.settings.slogan);document.documentElement.style.setProperty("--green",payload.primary_color);applyWorkspaceBrand();status.textContent="Company profile saved.";
   }catch(err){status.textContent="Could not save: "+err.message;}
 }
 async function saveBusinessModules(){
