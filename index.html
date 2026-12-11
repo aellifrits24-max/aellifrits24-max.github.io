@@ -7,6 +7,9 @@
 <style>
 :root{--navy:#102a35;--navy2:#173c49;--green:#17a673;--mint:#e9f8f1;--bg:#f4f7f8;--ink:#172b34;--muted:#70818a;--line:#e5ecef;--white:#fff;--shadow:0 8px 28px rgba(20,48,59,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:248px;background:var(--navy);color:#d7e5e9;padding:24px 16px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:10px;padding:0 10px 30px;color:white;font-size:18px;font-weight:800;letter-spacing:-.5px}.brandmark{width:34px;height:34px;border-radius:11px;background:var(--green);display:grid;place-items:center;color:white;font-weight:900;font-size:11px;letter-spacing:-.5px}.brand span{color:#5cdbac}.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#78929b;padding:12px 12px 8px}.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:9px;color:#b9cbd0;text-decoration:none;margin:2px 0;font-weight:600}.nav:hover,.nav.active{background:#204653;color:#fff}.nav.active{box-shadow:inset 3px 0 var(--green)}.nav .ico{width:18px;text-align:center;font-size:16px}.sidebar-bottom{margin-top:auto;padding:14px 10px;color:#8fa8b0;font-size:12px;border-top:1px solid #294853}.main{flex:1;min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}.crumb{color:var(--muted);font-size:13px}.topright{display:flex;align-items:center;gap:14px}.avatar{width:34px;height:34px;border-radius:50%;background:#dff5eb;color:#137a56;display:grid;place-items:center;font-weight:800;font-size:11px}.content{max-width:1440px;margin:auto;padding:30px 34px 60px}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.4px}.h1{font-size:28px;letter-spacing:-1px;margin:4px 0 5px}.sub{color:var(--muted);margin:0}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;display:inline-flex;align-items:center;gap:8px}.btn-primary{background:var(--green);color:#fff;box-shadow:0 4px 10px #17a67330}.btn-primary:hover{background:#128c61}.btn-light{background:#f0f4f5;color:#29414a}.btn-outline{background:white;border:1px solid var(--line);color:#334b55}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 19px;box-shadow:var(--shadow)}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-weight:600;font-size:12px}.staticon{width:32px;height:32px;border-radius:9px;background:#edf8f3;color:#159568;display:grid;place-items:center}.statnum{font-size:27px;font-weight:800;letter-spacing:-1px;margin:11px 0 1px}.statfoot{font-size:11px;color:var(--muted)}.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px}.panelhead{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.paneltitle{font-weight:800;font-size:15px}.paneldesc{color:var(--muted);font-size:12px;margin-top:2px}.panelbody{padding:18px 20px}.joblist{display:flex;flex-direction:column}.jobrow{display:grid;grid-template-columns:minmax(130px,1.5fr) minmax(110px,1fr) 110px 90px;gap:12px;align-items:center;padding:14px 20px;border-bottom:1px solid #f0f3f4}.jobrow:last-child{border:0}.jobname{font-weight:750}.jobmeta{color:var(--muted);font-size:12px;margin-top:3px}.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:800;white-space:nowrap}.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.s-new{background:#edf2ff;color:#536cc4}.s-estimate{background:#fff5df;color:#a87516}.s-scheduled{background:#eaf3ff;color:#3975b8}.s-progress{background:#f1eaff;color:#8257b7}.s-completed{background:#e8f8ef;color:#188357}.s-cancelled{background:#fceced;color:#b94b52}.amount{font-weight:800;text-align:right}.activity{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f3f4}.activity:last-child{border:0}.dot{width:9px;height:9px;border-radius:50%;background:var(--green);margin-top:5px;flex-shrink:0}.activity strong{display:block;font-size:12px}.activity small{color:var(--muted)}.progresswrap{height:7px;background:#edf1f2;border-radius:9px;overflow:hidden;margin:10px 0 6px}.progressbar{height:100%;background:var(--green);border-radius:9px}.section{display:none}.section.active{display:block}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.field{border:1px solid #dce5e8;background:white;border-radius:8px;padding:10px 11px;color:var(--ink);min-width:0}.search{min-width:210px}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:700px}.table th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px;background:#fafcfc;padding:12px 16px}.table td{padding:14px 16px;border-top:1px solid #eff3f4;vertical-align:middle}.table tr:hover td{background:#fbfdfd}.muted{color:var(--muted)}.linkbtn{border:0;background:none;color:#16875f;font-weight:800;padding:4px}.empty{padding:35px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--ink);margin-bottom:4px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.formfield{display:flex;flex-direction:column;gap:6px}.formfield label{font-size:12px;font-weight:750;color:#52666e}.formfield input,.formfield select,.formfield textarea{width:100%;border:1px solid #dce5e8;border-radius:8px;padding:10px;background:#fff;color:var(--ink)}.formfield textarea{min-height:78px;resize:vertical}.span2{grid-column:span 2}.modalback{position:fixed;inset:0;background:#0c2029a6;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.modalback.show{display:flex}.modal{width:min(600px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:15px;box-shadow:0 20px 80px #0003}.modalhead{padding:19px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalbody{padding:20px 22px}.modalfoot{padding:15px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.x{border:0;background:#f1f4f5;border-radius:7px;padding:6px 10px}.notice{background:#fff8e8;border:1px solid #f3e2b9;color:#78591e;border-radius:10px;padding:12px 14px;font-size:12px;margin-bottom:18px}.settingcard{padding:20px}.settingcard h3{margin:0 0 6px}.settingcard p{color:var(--muted);margin:0}.mobilebrand{display:none}
+/* Workspace logo customization */
+.brand{min-height:58px;align-items:center}.brand-logo{width:42px;height:42px;object-fit:contain;display:none;flex-shrink:0;border-radius:8px}.brand-name{display:block;min-width:0;overflow-wrap:anywhere}.brand.logo-stacked{flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:24px}.brand.logo-stacked .brand-logo{width:58px;height:58px}.brand.logo-stacked .brand-name{font-size:15px}.brand.logo-only .brand-name{display:none}.brand.logo-only .brand-logo{width:52px;height:52px}.logo-preview{min-height:116px;border:1px dashed #cbd8dc;border-radius:12px;background:repeating-conic-gradient(#f2f5f6 0% 25%,#fff 0% 50%) 50% / 18px 18px;display:flex;align-items:center;justify-content:center;padding:16px;margin-top:10px}.logo-preview img{max-width:100%;max-height:82px;object-fit:contain}.logo-preview-empty{font-size:12px;color:#70818a;text-align:center}.logo-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.logo-hint{font-size:11px;color:var(--muted);margin-top:5px}
+@media(max-width:680px){.brand.logo-stacked{flex-direction:row;align-items:center}.brand.logo-stacked .brand-logo{width:38px;height:38px}.brand.logo-only .brand-logo{width:38px;height:38px}}
 @media(max-width:1000px){.sidebar{width:210px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
 @media(max-width:680px){.app{display:block}.sidebar{width:100%;padding:12px;display:block}.brand{padding:0 6px 12px}.navlabel,.sidebar-bottom{display:none}.navs{display:flex;overflow:auto;gap:4px}.nav{white-space:nowrap;padding:9px 10px;font-size:12px}.topbar{height:55px;padding:0 16px}.content{padding:22px 15px}.welcome{display:block}.welcome .btn{margin-top:15px}.h1{font-size:24px}.stats{gap:10px}.stat{padding:14px}.statnum{font-size:23px}.jobrow{grid-template-columns:1fr auto;gap:6px}.jobrow .jobcustomer{display:none}.jobrow .amount{text-align:right}.formgrid{grid-template-columns:1fr}.span2{grid-column:auto}.toolbar>*{flex:1}.search{min-width:100%}}
 
@@ -169,7 +172,7 @@ body[data-theme="slate"] .welcome{padding:20px 22px;border:1px solid #d5dce4;bor
 </section>
 <div class="app" id="main-app" style="display:none">
 <aside class="sidebar">
-  <div class="brand"><div class="brandmark">AD</div><div>ADworldwide</div></div>
+  <div class="brand" id="workspace-brand"><div class="brandmark">AD</div><img class="brand-logo" id="workspace-brand-logo" alt="Company logo"><div class="brand-name" id="workspace-brand-name">ADworldwide</div></div>
   <div class="navlabel">Workspace</div>
   <div class="navs">
     <a class="nav active" href="#" data-page="overview"><span class="ico">▦</span> Overview</a>
@@ -220,8 +223,21 @@ body[data-theme="slate"] .welcome{padding:20px 22px;border:1px solid #d5dce4;bor
     </section>
     <section class="section" id="page-settings">
       <div class="welcome"><div><div class="eyebrow">Workspace</div><h1 class="h1">Settings</h1><p class="sub">Customize the workspace for your business.</p></div></div>
+      <div class="panel settingcard branding-card" style="margin-bottom:18px;border:2px solid var(--green)"><div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><div style="width:42px;height:42px;border-radius:12px;background:#e8f7f0;color:#13865f;display:grid;place-items:center;font-size:21px">✦</div><div><h3 style="margin:0">Workspace Branding &amp; Logo</h3><p>Make this workspace look like your company. Your logo appears in the sidebar for everyone in this workspace.</p></div></div><div class="formgrid" style="margin-top:16px">
+        <div class="formfield"><label>Company name</label><input id="business-name" placeholder="Your business name"></div>
+        <div class="formfield"><label>Display name</label><input id="org-display-name" placeholder="Name shown across the workspace"></div>
+        <div class="formfield span2" style="padding:16px;border:1px dashed #9bbeb0;border-radius:12px;background:#f8fcfa"><label style="font-size:14px;color:var(--ink)">Add your company logo</label><label for="org-logo-file" class="btn btn-primary" style="width:max-content;cursor:pointer;margin-top:4px">↑ Choose logo from computer</label><input id="org-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="uploadWorkspaceLogo(this)" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"><div class="logo-hint">PNG, JPG, WebP, or GIF · Up to 3 MB · Transparent backgrounds supported. You can also paste a logo URL below.</div><div class="logo-preview" id="org-logo-preview"><span class="logo-preview-empty">Logo preview will appear here</span></div><div class="logo-actions"><button class="btn btn-outline" type="button" onclick="clearWorkspaceLogo()">Remove logo</button><span id="org-logo-status" class="muted" style="font-size:12px;align-self:center"></span></div></div>
+        <div class="formfield"><label>Or use a logo URL</label><input id="org-logo-url" type="url" placeholder="https://example.com/logo.png" oninput="previewWorkspaceLogo(this.value)"></div>
+        <div class="formfield"><label>Logo placement</label><select id="org-logo-position" onchange="applyWorkspaceBrand()"><option value="inline">Icon and company name</option><option value="stacked">Logo above company name</option><option value="only">Logo only</option></select></div>
+        <div class="formfield"><label>Primary brand color</label><input id="org-primary-color" type="color" value="#17a673" style="height:42px;padding:4px"></div>
+        <div class="formfield"><label>Time zone</label><select id="org-timezone"><option value="America/Chicago">Central Time</option><option value="America/New_York">Eastern Time</option><option value="America/Denver">Mountain Time</option><option value="America/Los_Angeles">Pacific Time</option><option value="UTC">UTC</option></select></div>
+        <div class="formfield"><label>Currency</label><select id="org-currency"><option value="USD">USD — US Dollar</option><option value="CAD">CAD — Canadian Dollar</option><option value="GBP">GBP — British Pound</option><option value="EUR">EUR — Euro</option><option value="AUD">AUD — Australian Dollar</option></select></div>
+        <div class="formfield"><label>Date format</label><select id="org-date-format"><option value="MM/DD/YYYY">MM/DD/YYYY</option><option value="DD/MM/YYYY">DD/MM/YYYY</option><option value="YYYY-MM-DD">YYYY-MM-DD</option></select></div>
+      </div><div class="toolbar" style="margin-top:14px"><button class="btn btn-primary" onclick="saveOrganizationSettings()">Save company profile</button><span class="muted" id="org-settings-status" style="font-size:12px"></span></div></div>
+      <div class="panel settingcard" style="margin-bottom:18px"><h3>Module management</h3><p>Choose which currently available workspace areas appear in your navigation. Additional business modules will be added as ADworldwide expands.</p><div id="module-manager" class="layout-grid" style="margin-top:16px"></div><div class="toolbar" style="margin-top:14px"><button class="btn btn-primary" onclick="saveBusinessModules()">Save module settings</button><span class="muted" id="module-settings-status" style="font-size:12px"></span></div></div>
+      <div class="panel settingcard" style="margin-bottom:18px"><h3>Custom fields</h3><p>Define business-specific information fields for different record types. These definitions are saved to your workspace and can be connected to record forms as those modules are expanded.</p><div class="formgrid" style="margin-top:16px"><div class="formfield"><label>Applies to</label><select id="custom-entity"><option value="customer">Customer</option><option value="project">Project</option><option value="task">Task</option><option value="invoice">Invoice</option><option value="expense">Expense</option><option value="employee">Employee</option><option value="lead">Lead</option><option value="company">Company</option></select></div><div class="formfield"><label>Field label</label><input id="custom-label" placeholder="e.g. Preferred contact method"></div><div class="formfield"><label>Field type</label><select id="custom-type"><option value="text">Short text</option><option value="number">Number</option><option value="date">Date</option><option value="boolean">Yes / No</option><option value="select">Dropdown</option><option value="multiselect">Multi-select</option><option value="email">Email</option><option value="url">Website URL</option></select></div><div class="formfield"><label>Dropdown options</label><input id="custom-options" placeholder="Email, Phone, Text (for dropdowns)"></div></div><label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;font-weight:700"><input id="custom-required" type="checkbox"> Required field</label><button class="btn btn-primary" style="margin-top:13px" onclick="addCustomField()">＋ Add custom field</button><div id="custom-field-status" class="muted" style="font-size:12px;margin-top:8px"></div><div id="custom-fields-list" style="margin-top:14px"></div></div>
       <div class="grid2">
-        <div class="panel settingcard"><h3>Business profile</h3><p>Set the company name shown in your workspace.</p><div class="formfield" style="margin-top:16px"><label>Business name</label><input id="business-name" placeholder="Your business name"></div><button class="btn btn-primary" style="margin-top:12px" onclick="saveBusiness()">Save business name</button></div>
+        <div class="panel settingcard"><h3>Business profile</h3><p>Company details and regional preferences are saved to this workspace.</p><div class="muted" style="font-size:12px;margin-top:10px">Use the Company Profile section above to edit your settings.</div></div>
         <div class="panel settingcard layout-settings"><h3>Workspace layout</h3><p>Choose how the entire app is arranged. This changes navigation, spacing, and dashboard presentation—not just colors.</p><div class="layout-grid" id="layout-picker">
           <button class="layout-choice" data-layout-choice="command" onclick="setLayout('command')" aria-pressed="true"><span class="layout-preview preview-command"><i></i><b></b><em></em><em></em><em></em></span><strong>Command Center</strong><small>Premium sidebar and spacious dashboard</small></button>
           <button class="layout-choice" data-layout-choice="studio" onclick="setLayout('studio')" aria-pressed="false"><span class="layout-preview preview-studio"><i></i><b></b><em></em><em></em><em></em></span><strong>Studio</strong><small>Top navigation and wide workspace</small></button>
@@ -341,11 +357,10 @@ async function ensureBusiness(user){
   business=chosen.businesses.business_name||"Your Business";
   localStorage.setItem("qfp_selected_business",businessId);
   document.getElementById("business-name").value=business;
-  const isOwner=currentRole==="owner";
-  document.getElementById("team-card").style.display=isOwner?"block":"none";
-  document.querySelectorAll('[onclick="saveBusiness()"]')[0].style.display=isOwner?"inline-flex":"none";
-  document.getElementById("page-settings").style.display=isOwner?"block":"none";
-  document.querySelector('[data-page="settings"]').style.display=isOwner?"flex":"none";
+  const canManage=currentRole==="owner"||currentRole==="manager";
+  document.getElementById("team-card").style.display=currentRole==="owner"?"block":"none";
+  document.getElementById("page-settings").style.display=canManage?"block":"none";
+  document.querySelector('[data-page="settings"]').style.display=canManage?"flex":"none";
   document.querySelectorAll('[onclick="openJobModal()"], [onclick="openCustomerModal()"]')
     .forEach(el=>el.style.display=currentRole==="employee"?"none":"inline-flex");
 }
@@ -371,6 +386,14 @@ function cancelWorkspaceChoice(){
   const resolve=workspaceChoiceResolve;workspaceChoiceResolve=null;
   document.getElementById("workspace-modal").classList.remove("show");resolve(null);
 }
+async function loadWorkspaceBranding(){
+  if(!businessId)return;
+  const r=await db.from("organization_settings").select("display_name,logo_url,settings").eq("business_id",businessId).maybeSingle();
+  if(r.error){console.warn("Workspace branding:",r.error.message);return;}
+  const profile=r.data||{};workspaceLogoUrl=profile.logo_url||"";
+  document.getElementById("workspace-brand-name").textContent=profile.display_name||business||"Your Business";
+  applyWorkspaceBrand(profile.logo_url||"",(profile.settings&&profile.settings.logo_position)||"inline");
+}
 async function switchWorkspace(){
   const owned=await db.from("businesses").select("id,business_name").eq("owner_id",currentUser.id).maybeSingle();
   if(owned.error){alert(owned.error.message);return;}
@@ -383,13 +406,17 @@ async function switchWorkspace(){
   businessId=selected.business_id;currentRole=selected.role;business=selected.businesses.business_name||"Your Business";
   localStorage.setItem("qfp_selected_business",businessId);
   await loadCloudData();
+  await loadWorkspaceBranding();
+  if(currentRole==="owner"||currentRole==="manager")await loadWorkspaceSettings();
   document.getElementById("signed-in-email").textContent=(currentUser.email||"")+" · "+currentRole;
-  document.querySelector(".brand").lastElementChild.innerHTML=esc(business);renderAll();
-  const isOwner=currentRole==="owner";
-  document.getElementById("team-card").style.display=isOwner?"block":"none";
-  document.querySelector('[data-page="settings"]').style.display=isOwner?"flex":"none";
+  document.getElementById("workspace-brand-name").textContent=business;applyWorkspaceBrand();renderAll();
+  const canManage=currentRole==="owner"||currentRole==="manager";
+  document.getElementById("team-card").style.display=currentRole==="owner"?"block":"none";
+  document.getElementById("page-settings").style.display=canManage?"block":"none";
+  document.querySelector('[data-page="settings"]').style.display=canManage?"flex":"none";
+  if(canManage)await loadWorkspaceSettings();
 }
-async function startWorkspace(user){currentUser=user;await ensureBusiness(user);await loadCloudData();document.getElementById("auth-screen").style.display="none";document.getElementById("main-app").style.display="flex";document.getElementById("signed-in-email").textContent=(user.email||"")+" · "+currentRole;document.getElementById("workspace-switch-btn").style.display="inline-flex";document.querySelector(".brand").lastElementChild.innerHTML=esc(business);document.getElementById("today").textContent=new Date().toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});renderAll()}
+async function startWorkspace(user){currentUser=user;await ensureBusiness(user);await loadCloudData();await loadWorkspaceBranding();if(currentRole==="owner"||currentRole==="manager")await loadWorkspaceSettings();document.getElementById("auth-screen").style.display="none";document.getElementById("main-app").style.display="flex";document.getElementById("signed-in-email").textContent=(user.email||"")+" · "+currentRole;document.getElementById("workspace-switch-btn").style.display="inline-flex";document.getElementById("workspace-brand-name").textContent=business;applyWorkspaceBrand();document.getElementById("today").textContent=new Date().toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});renderAll()}
 async function loadCloudData(){
   const [cr,jr,mr]=await Promise.all([
     db.from("customers").select("*").eq("business_id",businessId),
@@ -432,7 +459,132 @@ function openJobModal(){if(currentRole==="employee")return;document.getElementBy
 document.getElementById("job-form").addEventListener("submit",async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;try{const id=document.getElementById("job-id").value;const j={name:val("f-name").trim(),phone:val("f-phone").trim(),email:val("f-email").trim(),service:val("f-service"),status:val("f-status"),value:Number(val("f-value")||0),date:val("f-date")||null,follow:val("f-follow")||null,address:val("f-address").trim(),notes:val("f-notes").trim()};const customerId=await getOrCreateCustomer(j);const payload={business_id:businessId,customer_id:customerId,title:j.service,service:j.service,status:j.status,estimate_amount:j.value,final_amount:j.status==="Completed"?j.value:0,scheduled_date:j.date,follow_up_date:j.follow,notes:j.notes,assigned_to:(currentRole==="owner"||currentRole==="manager")?(val("f-assigned")||null):(jobs.find(x=>x.id===id)?.assignedTo||null)};let result=id?await db.from("jobs").update(payload).eq("id",id).eq("business_id",businessId):await db.from("jobs").insert(payload);if(result.error)throw result.error;await loadCloudData();closeModal("job-modal");renderAll()}catch(err){alert("Could not save job: "+err.message)}finally{btn.disabled=false}});
 function openCustomerModal(){if(currentRole==="employee")return;document.getElementById("customer-form").reset();document.getElementById("customer-modal").classList.add("show")}document.getElementById("customer-form").addEventListener("submit",async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;try{const r=await db.from("customers").insert({business_id:businessId,name:val("c-name").trim(),phone:val("c-phone").trim()||null,email:val("c-email").trim()||null}).select("*").single();if(r.error)throw r.error;await loadCloudData();closeModal("customer-modal");renderAll()}catch(err){alert("Could not save customer: "+err.message)}finally{btn.disabled=false}});
 async function deleteJob(id){if(currentRole==="employee")return;if(!confirm("Delete this job?"))return;const r=await db.from("jobs").delete().eq("id",id).eq("business_id",businessId);if(r.error){alert("Could not delete job: "+r.error.message);return}await loadCloudData();renderAll()}
-async function saveBusiness(){if(currentRole!=="owner")return;const name=val("business-name").trim();if(!name)return alert("Enter a business name.");const r=await db.from("businesses").update({business_name:name}).eq("id",businessId);if(r.error)return alert("Could not save business name: "+r.error.message);business=name;document.querySelector(".brand").lastElementChild.innerHTML=esc(business);alert("Business name saved.")}
+let workspaceLogoUrl="";
+function previewWorkspaceLogo(url){
+  const preview=document.getElementById("org-logo-preview");if(!preview)return;
+  workspaceLogoUrl=(url||"").trim();
+  preview.innerHTML=workspaceLogoUrl?`<img src="${esc(workspaceLogoUrl)}" alt="Company logo preview" onerror="this.parentElement.innerHTML='<span class=\"logo-preview-empty\">Could not load this image. Check the URL or upload a file.</span>'">`:'<span class="logo-preview-empty">Your logo preview will appear here<br>Transparent backgrounds are supported</span>';
+  applyWorkspaceBrand();
+}
+function applyWorkspaceBrand(url=workspaceLogoUrl,position){
+  const brand=document.getElementById("workspace-brand"),img=document.getElementById("workspace-brand-logo"),mark=brand?.querySelector(".brandmark");if(!brand||!img)return;
+  const placement=position||document.getElementById("org-logo-position")?.value||"inline";
+  brand.classList.remove("logo-stacked","logo-only");if(placement==="stacked")brand.classList.add("logo-stacked");if(placement==="only")brand.classList.add("logo-only");
+  const source=(url||workspaceLogoUrl||"").trim();if(source){img.src=source;img.style.display="block";if(mark)mark.style.display="none";}else{img.removeAttribute("src");img.style.display="none";if(mark)mark.style.display="grid";}
+}
+async function uploadWorkspaceLogo(input){
+  const file=input.files&&input.files[0];if(!file)return;
+  const status=document.getElementById("org-logo-status");
+  if(!["image/png","image/jpeg","image/webp","image/gif"].includes(file.type)){status.textContent="Choose a PNG, JPG, WebP, or GIF image.";input.value="";return;}
+  if(file.size>3*1024*1024){status.textContent="Logo must be 3 MB or smaller.";input.value="";return;}
+  if(!businessId){status.textContent="Select a workspace first.";return;}
+  status.textContent="Uploading…";
+  try{
+    const ext=(file.name.split(".").pop()||"png").toLowerCase().replace(/[^a-z0-9]/g,"");
+    const path=`${businessId}/logo-${Date.now()}.${ext||"png"}`;
+    const result=await db.storage.from("business-logos").upload(path,file,{upsert:true,contentType:file.type,cacheControl:"3600"});
+    if(result.error)throw result.error;
+    const pub=db.storage.from("business-logos").getPublicUrl(result.data.path);
+    const url=pub.data.publicUrl;
+    document.getElementById("org-logo-url").value=url;previewWorkspaceLogo(url);status.textContent="Logo uploaded. Now click Save company profile below to publish it.";
+  }catch(err){status.textContent="Upload failed: "+err.message+". Check the storage bucket setup.";}
+}
+function clearWorkspaceLogo(){document.getElementById("org-logo-url").value="";document.getElementById("org-logo-file").value="";previewWorkspaceLogo("");document.getElementById("org-logo-status").textContent="Logo removed from preview. Save company profile to apply.";}
+
+const availableModules=[
+  {key:"overview",name:"Overview",desc:"Business snapshot and key metrics",built:true,default:true},
+  {key:"jobs",name:"Jobs",desc:"Track work from inquiry to completion",built:true,default:true},
+  {key:"customers",name:"Customers",desc:"Customer directory and history",built:true,default:true},
+  {key:"estimates",name:"Estimates",desc:"Monitor quotes and decisions",built:true,default:true},
+  {key:"followups",name:"Follow-ups",desc:"Keep track of customer follow-up dates",built:true,default:true},
+  {key:"team",name:"Team management",desc:"Employee invitations and team access",built:true,default:true},
+  {key:"projects",name:"Projects",desc:"Project planning and milestones",built:false},
+  {key:"tasks",name:"Tasks",desc:"Task boards and assignments",built:false},
+  {key:"calendar",name:"Calendar & scheduling",desc:"Centralized team calendar",built:false},
+  {key:"finance",name:"Finance",desc:"Invoices, expenses, and payments",built:false},
+  {key:"documents",name:"Documents",desc:"Files, templates, and records",built:false},
+  {key:"reports",name:"Reports & analytics",desc:"Custom reporting and insights",built:false}
+];
+let workspaceModules={},workspaceCustomFields=[];
+async function loadWorkspaceSettings(){
+  if(!businessId)return;
+  const [profile,mods,fields]=await Promise.all([
+    db.from("organization_settings").select("*").eq("business_id",businessId).maybeSingle(),
+    db.from("business_modules").select("module_key,enabled,settings").eq("business_id",businessId),
+    db.from("custom_fields").select("id,entity_type,field_key,field_label,field_type,options,required,sort_order").eq("business_id",businessId).order("sort_order",{ascending:true})
+  ]);
+  if(profile.error)console.warn("Organization settings:",profile.error.message);
+  if(mods.error)console.warn("Business modules:",mods.error.message);
+  if(fields.error)console.warn("Custom fields:",fields.error.message);
+  const p=profile.data||{};
+  document.getElementById("business-name").value=business||"";
+  document.getElementById("business-name").disabled=currentRole!=="owner";
+  document.getElementById("org-display-name").value=p.display_name||business||"";
+  document.getElementById("org-logo-url").value=p.logo_url||"";
+  document.getElementById("org-logo-position").value=(p.settings&&p.settings.logo_position)||"inline";
+  previewWorkspaceLogo(p.logo_url||"");
+  document.getElementById("org-primary-color").value=p.primary_color||"#17a673";
+  document.getElementById("org-timezone").value=p.timezone||"America/Chicago";
+  document.getElementById("org-currency").value=p.currency||"USD";
+  document.getElementById("org-date-format").value=p.date_format||"MM/DD/YYYY";
+  workspaceModules=Object.fromEntries((mods.data||[]).map(m=>[m.module_key,!!m.enabled]));
+  renderModuleManager();workspaceCustomFields=fields.data||[];renderCustomFields();
+  if(p.primary_color)document.documentElement.style.setProperty("--green",p.primary_color);
+  document.getElementById("workspace-brand-name").textContent=p.display_name||business||"Your Business";
+  applyWorkspaceBrand(p.logo_url||"",(p.settings&&p.settings.logo_position)||"inline");
+  applyWorkspaceModules();
+}
+function renderModuleManager(){
+  const el=document.getElementById("module-manager");if(!el)return;
+  el.innerHTML=availableModules.map(m=>{const enabled=workspaceModules[m.key]??m.default??false;return `<label class="layout-choice" style="display:flex;gap:10px;align-items:flex-start;cursor:${m.built?"pointer":"default"};opacity:${m.built?1:.72}"><input type="checkbox" data-module-key="${m.key}" ${enabled?"checked":""} ${m.built?"":"disabled"} style="margin-top:3px"><span><strong>${m.name}</strong><small>${m.desc}</small><small style="display:block;margin-top:5px;color:var(--green);font-weight:800">${m.built?"AVAILABLE":"COMING SOON"}</small></span></label>`}).join("");
+}
+async function saveBusiness(){return saveOrganizationSettings()}
+async function saveOrganizationSettings(){
+  if(!["owner","manager"].includes(currentRole))return;
+  const name=val("business-name").trim();if(!name)return alert("Enter a company name.");
+  const status=document.getElementById("org-settings-status");status.textContent="Saving…";
+  try{
+    if(currentRole==="owner"){
+      const b=await db.from("businesses").update({business_name:name}).eq("id",businessId);if(b.error)throw b.error;
+    }
+    const payload={business_id:businessId,display_name:val("org-display-name").trim()||name,logo_url:val("org-logo-url").trim()||null,primary_color:val("org-primary-color"),timezone:val("org-timezone"),currency:val("org-currency"),date_format:val("org-date-format"),settings:{logo_position:val("org-logo-position")||"inline"}};
+    const r=await db.from("organization_settings").upsert(payload,{onConflict:"business_id"});if(r.error)throw r.error;
+    business=name;document.getElementById("workspace-brand-name").textContent=payload.display_name||name;document.documentElement.style.setProperty("--green",payload.primary_color);applyWorkspaceBrand();status.textContent="Company profile saved.";
+  }catch(err){status.textContent="Could not save: "+err.message;}
+}
+async function saveBusinessModules(){
+  if(!["owner","manager"].includes(currentRole))return;
+  const status=document.getElementById("module-settings-status");status.textContent="Saving…";
+  try{
+    const rows=availableModules.filter(m=>m.built).map(m=>({business_id:businessId,module_key:m.key,enabled:!!document.querySelector(`[data-module-key="${m.key}"]`)?.checked,settings:{}}));
+    const r=await db.from("business_modules").upsert(rows,{onConflict:"business_id,module_key"});if(r.error)throw r.error;
+    workspaceModules=Object.fromEntries(rows.map(m=>[m.module_key,m.enabled]));applyWorkspaceModules();status.textContent="Module settings saved.";
+  }catch(err){status.textContent="Could not save: "+err.message;}
+}
+function applyWorkspaceModules(){
+  document.querySelectorAll(".nav[data-page]").forEach(a=>{const key=a.dataset.page;a.style.display=(workspaceModules[key]??true)?"flex":"none";});
+  const teamEnabled=workspaceModules.team??true;
+  const teamCard=document.getElementById("team-card");if(teamCard)teamCard.style.display=currentRole==="owner"&&teamEnabled?"block":"none";
+  const active=document.querySelector(".nav.active");if(active&&active.style.display==="none")showPage("overview");
+}
+async function addCustomField(){
+  if(!["owner","manager"].includes(currentRole))return;
+  const label=val("custom-label").trim(),entity=val("custom-entity"),type=val("custom-type");if(!label)return alert("Enter a field label.");
+  const key=label.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
+  const options=["select","multiselect"].includes(type)?val("custom-options").split(",").map(x=>x.trim()).filter(Boolean):[];
+  if(["select","multiselect"].includes(type)&&!options.length)return alert("Add at least one option for this field type.");
+  const status=document.getElementById("custom-field-status");status.textContent="Adding field…";
+  const r=await db.from("custom_fields").insert({business_id:businessId,entity_type:entity,field_key:key,field_label:label,field_type:type,options,required:document.getElementById("custom-required").checked,sort_order:workspaceCustomFields.length});
+  if(r.error){status.textContent="Could not add field: "+r.error.message;return;}
+  document.getElementById("custom-label").value="";document.getElementById("custom-options").value="";document.getElementById("custom-required").checked=false;
+  status.textContent="Custom field added.";await loadWorkspaceSettings();
+}
+function renderCustomFields(){
+  const el=document.getElementById("custom-fields-list");if(!el)return;
+  el.innerHTML=workspaceCustomFields.map(f=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)"><div><strong>${esc(f.field_label)}</strong><div class="muted" style="font-size:11px">${esc(f.entity_type)} · ${esc(f.field_type)}${f.required?" · Required":""}${["select","multiselect"].includes(f.field_type)&&Array.isArray(f.options)?" · "+f.options.map(esc).join(", "):""}</div></div><button class="linkbtn" style="color:#b94b52" onclick="deleteCustomField('${f.id}')">Remove</button></div>`).join("")||'<div class="muted" style="font-size:12px;padding:12px 0">No custom fields created yet.</div>';
+}
+async function deleteCustomField(id){if(!confirm("Remove this custom field definition?"))return;const r=await db.from("custom_fields").delete().eq("id",id).eq("business_id",businessId);if(r.error){alert("Could not remove field: "+r.error.message);return;}await loadWorkspaceSettings();}
+
 async function logout(){await db.auth.signOut();currentUser=null;businessId=null;currentRole="owner";jobs=[];customers=[];teamMembers=[];document.getElementById("main-app").style.display="none";document.getElementById("auth-screen").style.display="grid";setAuthMode("login")}
 db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){document.getElementById("main-app").style.display="none";document.getElementById("auth-screen").style.display="grid"}});
 (async()=>{try{const {data,error}=await db.auth.getSession();if(error)throw error;const inviteLink=/type=(invite|recovery)/i.test(location.hash);if(inviteLink&&data.session){document.getElementById("auth-screen").style.display="grid";document.querySelector(".auth-tabs").style.display="none";document.getElementById("auth-form").style.display="none";document.getElementById("invite-password-panel").style.display="block";document.getElementById("auth-title").textContent="Welcome to ADworldwide";document.getElementById("auth-subtitle").textContent="Your business invited you to join."}else if(data.session)await startWorkspace(data.session.user);else document.getElementById("auth-screen").style.display="grid"}catch(err){authMessage("Connection error: "+err.message,"error")}})();
